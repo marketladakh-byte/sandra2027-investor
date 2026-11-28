@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return Disco in Korea 2027 · Sandra Seoul Concert Investor Proposal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #090b12;
+      --content: #0e121d;
+      --card: #121726;
+      --sidebar: #0d101a;
+      --card-border: #232c43;
+      --border: #242e47;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #60a5fa;
+      --primary-foreground: #07101f;
+      --secondary: #1b243a;
+      --secondary-foreground: #e2e8f0;
+      --accent: #a855f7;
+      --link: #60a5fa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #c084fc;
+      --chart-4: #fbbf24;
+    }
+    :root.light {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1e3a8a;
+      --accent: #7c3aed;
+      --link: #2563eb;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+    .hero-stage-bg {
+      background-image: url('./sandra_seoul_stage_1795747906945.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+    }
+    :root.light .hero-stage-bg { opacity: 0.08; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--foreground);
+    }
+
+    /* Scroll progress laser */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--chart-1), var(--primary), var(--chart-3), var(--chart-2));
+      z-index: 60;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    /* Glass & luxury panels using semantic variables */
+    .glass-panel {
+      background: color-mix(in srgb, var(--card) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Tilt Card */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--primary) 18%, transparent), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+      box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    /* 3D Flip Card for NFC Cassette */
+    .flip-scene { perspective: 1100px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Animated gradient text */
+    .shimmer-text {
+      background: linear-gradient(120deg, var(--foreground) 0%, var(--primary) 35%, var(--chart-3) 65%, var(--foreground) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerMove 6s linear infinite;
+    }
+    @keyframes shimmerMove {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Pulse ring */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+    /* VHS Scanlines for 1981 Hologram Demo */
+    .vhs-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+    }
+
+    /* Custom range slider */
+    input[type="range"].pro-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+    input[type="range"].pro-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      border: 2px solid var(--background);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].pro-slider::-webkit-slider-thumb:hover { transform: scale(1.18); }
+
+    /* Animated SVG dash */
+    .flight-arc {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    /* Nav active pill */
+    .nav-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* Print optimization */
+    @media print {
+      #scroll-progress, #sticky-nav, #audio-btn, #modal-overlay { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
+  <div id="scroll-progress"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="sticky-nav" class="sticky top-0 z-50 glass-panel border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)]">RD</span>
+        <div class="leading-tight">
+          <div class="text-xs font-bold tracking-wider uppercase text-[var(--foreground)]">SANDRA 2027</div>
+          <div class="text-xs text-[var(--muted-foreground)] hidden sm:block">Investor Pitch Deck</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap py-1 text-xs">
+        <a href="#thesis" class="nav-pill px-2.5 py-1.5 rounded-full border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">투자 포인트</a>
+        <a href="#market" class="nav-pill px-2.5 py-1.5 rounded-full border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">시장·인프라</a>
+        <a href="#tech" class="nav-pill px-2.5 py-1.5 rounded-full border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">4대 테크 연출</a>
+        <a href="#simulator" class="nav-pill px-2.5 py-1.5 rounded-full border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">ROI 시뮬레이터</a>
+        <a href="#asia" class="nav-pill px-2.5 py-1.5 rounded-full border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">아시아 확장</a>
+        <a href="#terms" class="nav-pill px-2.5 py-1.5 rounded-full border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">투자 구조</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-btn" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition" title="다크/라이트 모드 전환">☀️</button>
+        <button id="audio-btn" onclick="toggleAudioPulse()" class="px-2.5 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition flex items-center gap-1.5" title="120 BPM 유로 디스코 신스 펄스 체험">
+          <span id="audio-dot" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>
+          <span class="hidden md:inline">120 BPM</span>
+        </button>
+        <button onclick="openIRModal()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          IR 문의
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative overflow-hidden border-b border-[var(--border)]">
+    <div class="hero-stage-bg absolute inset-0 pointer-events-none"></div>
+    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, transparent 0%, var(--background) 100%);"></div>
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-20 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)] animate-pulse"></span>
+            <span class="text-[var(--primary)] font-semibold">CONFIDENTIAL INVESTOR PROPOSAL</span>
+            <span class="text-[var(--muted-foreground)]">· 1981–2027 45th Anniversary</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
+            <span class="block text-[var(--foreground)]">45년 만의 서울 귀환,</span>
+            <span class="block shimmer-text mt-1">Return Disco in Korea 2027</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+            전 세계 <strong class="text-[var(--foreground)]">3,000만 장</strong> 판매고의 유로 디스코 아이콘
+            <strong class="text-[var(--foreground)]">산드라(Sandra)</strong>의 역사적 서울 복귀 프로젝트.
+            1981년 MBC 서울국제가요제 독점 헤리티지와 <strong class="text-[var(--foreground)]">컴팩트 고마진 투어 모델</strong>,
+            그리고 <strong class="text-[var(--foreground)]">4대 AI·공간음향·피지털 기술</strong>을 결합해
+            <strong class="text-[var(--primary)]">BEP 50% · 영업이익률 31.8%+</strong>의 검증된 공연 투자 구조를 제안합니다.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#simulator" class="px-5 py-3 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shadow-lg">
+              수익성·ROI 직접 시뮬레이션 →
+            </a>
+            <a href="#tech" class="px-5 py-3 rounded-xl text-sm font-semibold glass-panel text-[var(--foreground)] hover:border-[var(--primary)] transition">
+              4대 첨단 연출 라이브 체험
+            </a>
+            <button onclick="window.print()" class="px-4 py-3 rounded-xl text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+              PDF 인쇄
+            </button>
+          </div>
+        </div>
+
+        <!-- Right side live audio/beat spectrum & Deal Snapshot -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-2xl p-5 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Deal Snapshot</div>
+                <div class="text-sm font-bold mt-0.5">2027 서울 단독 & VIP 디너쇼</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">2-Track Model</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">목표 총 사업비</div>
+                <div class="text-lg font-extrabold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">2.4억 원</div>
+                <div class="text-[var(--muted-foreground)]">자체 밴드 컴팩트 구조</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">예상 영업이익률</div>
+                <div class="text-lg font-extrabold font-mono tabular-nums mt-0.5 text-[var(--success)]">31.8% ~ 42%</div>
+                <div class="text-[var(--muted-foreground)]">하이브리드 확장 시 극대화</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">손익분기점 (BEP)</div>
+                <div class="text-lg font-extrabold font-mono tabular-nums mt-0.5 text-[var(--primary)]">50.0%</div>
+                <div class="text-[var(--muted-foreground)]">2,000석 중 1,000석</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">확장 파이프라인</div>
+                <div class="text-lg font-extrabold font-mono tabular-nums mt-0.5 text-[var(--chart-3)]">한·일·중</div>
+                <div class="text-[var(--muted-foreground)]">도쿄·마카오·타이베이 연계</div>
+              </div>
+            </div>
+
+            <!-- Live 32-Bar Visualizer Canvas -->
+            <div class="pt-1">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] mb-1.5">
+                <span>Live Euro-Disco 120 BPM Spectrum</span>
+                <span id="spectrum-status" class="font-mono text-[var(--primary)]">VISUAL PULSE</span>
+              </div>
+              <canvas id="spectrum-canvas" class="w-full h-14 rounded-lg bg-[var(--background)] border border-[var(--border)]"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10">
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">글로벌 음반 판매고</div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums mt-1 text-[var(--foreground)]">
+            <span class="counter" data-target="3000" data-suffix="만+">0</span>
+          </div>
+          <div class="text-xs text-[var(--primary)] mt-0.5">Arabesque · Solo · Enigma</div>
+        </div>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">2025 한국 공연 시장</div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums mt-1 text-[var(--foreground)]">
+            <span class="counter" data-target="1.73" data-decimals="2" data-suffix="조">0</span>
+          </div>
+          <div class="text-xs text-[var(--success)] mt-0.5">YoY +18.8% (KOPIS)</div>
+        </div>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">대중음악 부문 성장률</div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums mt-1 text-[var(--foreground)]">
+            <span class="counter" data-target="29" data-prefix="+" data-suffix="%">0</span>
+          </div>
+          <div class="text-xs text-[var(--chart-2)] mt-0.5">9,817억 원 (전체 56.7%)</div>
+        </div>
+        <div class="glass-panel rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">수도권 티켓 집중도</div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums mt-1 text-[var(--foreground)]">
+            <span class="counter" data-target="83.8" data-decimals="1" data-suffix="%">0</span>
+          </div>
+          <div class="text-xs text-[var(--chart-3)] mt-0.5">서울 도심 중형홀 최적</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: INVESTMENT THESIS (3D TILT) ==================== -->
+  <section id="thesis" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">01 · INVESTMENT THESIS</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">투자자를 위한 4대 핵심 해자 (Moat)</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md">
+        마우스를 카드 위에 올려 3D 인터랙션을 확인하세요. 단순 올드팝 내한이 아닌, 리스크가 통제된 고마진 IP 비즈니스입니다.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="reveal tilt-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--primary)]">MOAT 01 · HERITAGE</span>
+          <span class="font-mono text-xs text-[var(--muted-foreground)]">1981 → 2027</span>
+        </div>
+        <h3 class="text-lg font-bold">45년 만의 서울 귀환 & MBC 아카이브 독점 서사</h3>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          1981년 <strong class="text-[var(--foreground)]">MBC 서울국제가요제</strong>(아라베스크 리드 싱어)와 1982년 내한 이력을 보유한 유일무이한 유로 디스코 아이콘. 지상파 교양·예능 및 라디오(배철수의 음악캠프 등) 연계로 마케팅 비용을 획기적으로 절감합니다.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#MBC아카이브</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#45주년스토리텔링</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#저비용고화제성</span>
+        </div>
+      </div>
+
+      <div class="reveal tilt-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--chart-2)]">MOAT 02 · CATALOGUE</span>
+          <span class="font-mono text-xs text-[var(--muted-foreground)]">3 PERSONAS</span>
+        </div>
+        <h3 class="text-lg font-bold">5060 액티브 시니어 구매력 + 2030 뉴트로 확장</h3>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">아라베스크(Hello Mr. Monkey) → 솔로(Maria Magdalena) → 에니그마(Sadeness)</strong>로 이어지는 3가지 페르소나. 실질 구매력이 가장 높은 4060 세대를 코어로, 시티팝·신스팝 열풍의 2030 세대까지 동시 흡수합니다.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#7080롤러장향수</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#VIP디너쇼객단가</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#뉴트로확장</span>
+        </div>
+      </div>
+
+      <div class="reveal tilt-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--success)]">MOAT 03 · UNIT ECONOMICS</span>
+          <span class="font-mono text-xs text-[var(--muted-foreground)]">BEP 50.0%</span>
+        </div>
+        <h3 class="text-lg font-bold">자체 전속 밴드 + 1,500~3,000석 고마진 컴팩트 모델</h3>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          드러머 <strong class="text-[var(--foreground)]">닐스 베르거(Nils Berger)</strong> 포함 자체 전속 라이브 밴드로 현지 세션·리허설 비용을 최소화. 수백억 원대 스타디움 리스크를 피하고 서울 도심 중형홀·호텔에서 <strong class="text-[var(--success)]">빠른 BEP(50%)</strong>와 높은 순이익률을 확보합니다.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#고환율리스크방어</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#도심접근성최상</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#영업이익률31.8%+</span>
+        </div>
+      </div>
+
+      <div class="reveal tilt-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--chart-3)]">MOAT 04 · TECH & SCALE</span>
+          <span class="font-mono text-xs text-[var(--muted-foreground)]">ASIA TOUR</span>
+        </div>
+        <h3 class="text-lg font-bold">4대 테크 프리미엄 + 한·일·중 트라이앵글 확장</h3>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          AI 홀로그램 듀엣·LiDAR 로비 팝업·360° 공간 음향·NFC 카세트 티켓으로 <strong class="text-[var(--foreground)]">티켓 객단가와 브랜드 스폰서십 가치</strong>를 끌어올리고, 서울 제작 패키지를 일본·중화권 투어로 복제해 수익을 배가합니다.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#국내렌탈즉시구현</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#1stParty팬데이터</span>
+          <span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">#아시아연계투어</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: MARKET & VENUE MATRIX ==================== -->
+  <section id="market" class="border-y border-[var(--border)] bg-[var(--card)]/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">02 · MARKET & INFRASTRUCTURE</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">1.73조 원 한국 공연 시장과 중형 베뉴의 기회</h2>
+        </div>
+        <span class="text-xs font-mono px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">Source: KOPIS 2025–2026</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Interactive Animated Bar & Donut Metrics -->
+        <div class="reveal lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-5">
+          <h3 class="text-base font-bold">핵심 시장 지표 (티켓 판매액 & 수요 집중도)</h3>
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-[var(--muted-foreground)]">수도권 티켓 판매 집중도</span>
+                <span class="font-mono font-bold text-[var(--foreground)]">83.8%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="bar-fill h-full rounded-full bg-[var(--primary)] transition-all duration-1000" data-width="83.8%" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-[var(--muted-foreground)]">콘서트 부문 1인 예매 비중 (개인 소비력)</span>
+                <span class="font-mono font-bold text-[var(--foreground)]">59.0%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="bar-fill h-full rounded-full bg-[var(--chart-2)] transition-all duration-1000" data-width="59%" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-[var(--muted-foreground)]">전체 공연 중 대중음악 매출 비중 (9,817억 원)</span>
+                <span class="font-mono font-bold text-[var(--foreground)]">56.7%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="bar-fill h-full rounded-full bg-[var(--chart-3)] transition-all duration-1000" data-width="56.7%" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-[var(--muted-foreground)]">평일(월~목) 공연 판매 비중 (회차 유연성)</span>
+                <span class="font-mono font-bold text-[var(--foreground)]">27.0%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="bar-fill h-full rounded-full bg-[var(--chart-4)] transition-all duration-1000" data-width="27%" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">구조적 기회:</strong> 잠실주경기장 리모델링(2027년 이후 야구장 병행)으로 대형 공연이 외곽(고양·영종도)으로 분산되고 고환율·물류비로 초대형 투어 BEP가 급등했습니다. 반면 <strong class="text-[var(--primary)]">서울 도심 1,500~3,000석 노스탤지어 시장</strong>은 접근성·원가통제·실질 수익률 모든 면에서 최적의 블루오션입니다.
+          </div>
+        </div>
+
+        <!-- Right: Interactive Venue Suitability Switcher -->
+        <div class="reveal lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="text-base font-bold mb-3">공연장 포맷별 리스크 vs 수익성 비교</h3>
+            <div class="flex flex-wrap gap-2" id="venue-tabs">
+              <button onclick="selectVenue('mid')" data-venue="mid" class="venue-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+                중형 극장·호텔 (최적)
+              </button>
+              <button onclick="selectVenue('arena')" data-venue="arena" class="venue-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+                전용 아레나 (보류)
+              </button>
+              <button onclick="selectVenue('stadium')" data-venue="stadium" class="venue-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+                초대형 스타디움 (부적합)
+              </button>
+            </div>
+          </div>
+
+          <div id="venue-detail" class="space-y-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: 4-PILLAR TECH LIVE SANDBOX ==================== -->
+  <section id="tech" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">03 · TECH-ENABLED PREMIUMIZATION</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">객단가와 스폰서십을 2배 높이는 4대 연출 기술</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md">
+        별도 R&D 없이 국내 검증된 렌탈·제조 인프라로 1~2개월 내 즉시 구현 가능. 아래 탭에서 직접 인터랙션을 체험해 보세요.
+      </p>
+    </div>
+
+    <!-- Tech Tabs -->
+    <div class="reveal flex gap-2 overflow-x-auto whitespace-nowrap pb-1" id="tech-tabs">
+      <button onclick="switchTechTab(0)" class="tech-tab px-4 py-2.5 rounded-xl text-xs font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+        1. AI 1981 vs 2027 홀로그램 듀엣
+      </button>
+      <button onclick="switchTechTab(1)" class="tech-tab px-4 py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+        2. 객석·로비 LiDAR 인터랙티브 매핑
+      </button>
+      <button onclick="switchTechTab(2)" class="tech-tab px-4 py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+        3. 에니그마 360° 공간 음향·조명
+      </button>
+      <button onclick="switchTechTab(3)" class="tech-tab px-4 py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+        4. NFC 레트로 카세트 티켓
+      </button>
+    </div>
+
+    <!-- Tech Panels -->
+    <div class="reveal bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7">
+      <!-- PANEL 0: AI HOLOGRAM DUET -->
+      <div id="tech-panel-0" class="tech-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--primary)]">Interactive Hologram Morph Simulator</span>
+            <span class="font-mono text-[var(--muted-foreground)]">슬라이더를 좌우로 드래그하세요</span>
+          </div>
+          <div class="relative h-64 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] select-none" id="holo-stage">
+            <!-- 1981 Side -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center vhs-scanlines" style="background: linear-gradient(135deg, rgba(180,83,9,0.28), rgba(15,23,42,0.55));">
+              <div class="font-mono text-xs px-2 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] mb-2">VHS ARCHIVE · 1981 MBC</div>
+              <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--foreground)]">1981 ARABESQUE</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">서울국제가요제 19세 산드라 원본 아카이브</div>
+              <div class="mt-4 flex gap-2 font-mono text-xs text-[var(--warning)]">
+                <span>REC ● 1981.05</span><span>480i ANALOG</span>
+              </div>
+            </div>
+            <!-- 2027 Side (clipped) -->
+            <div id="holo-overlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center" style="clip-path: inset(0 0 0 50%); background: linear-gradient(135deg, rgba(59,130,246,0.28), rgba(168,85,247,0.34));">
+              <div class="font-mono text-xs px-2 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] mb-2">AI 4K HOLOGRAM · 2027 LIVE</div>
+              <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--foreground)]">2027 SEOUL DUET</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">AI 업스케일링 + 투명 포일 홀로그램 실시간 협연</div>
+              <div class="mt-4 flex gap-2 font-mono text-xs text-[var(--primary)]">
+                <span>4K 60fps</span><span>TRANSPARENT FOIL</span>
+              </div>
+            </div>
+            <!-- Divider Line -->
+            <div id="holo-divider" class="absolute top-0 bottom-0 w-0.5 bg-[var(--primary)] shadow-[0_0_12px_var(--primary)]" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-bold shadow-lg">⇄</div>
+            </div>
+          </div>
+          <input id="holo-slider" type="range" min="0" max="100" value="50" class="pro-slider w-full" oninput="updateHoloSplit(this.value)" />
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)]">검증 레퍼런스: ABBA Voyage · Elvis Evolution</div>
+          <h3 class="text-xl font-bold">시공간을 초월한 '1981 vs 2027' 듀엣</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            1981년 MBC 서울국제가요제 아카이브 영상을 AI로 4K 복원해 투명 홀로그램 포일에 투사, 2027년 실제 무대의 산드라와 <strong class="text-[var(--foreground)]">‘Hello Mr. Monkey’</strong>를 합동 연출합니다.
+          </p>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">투자 가치:</strong> 방송·언론 1면 기사화 및 유튜브 바이럴을 보장하는 압도적 킬러 씬</span></li>
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">조달 현실성:</strong> 국내 K-POP 홀로그램(SM·YG) 렌탈 인프라로 합리적 예산 내 구현</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PANEL 1: LIDAR INTERACTIVE MAPPING -->
+      <div id="tech-panel-1" class="tech-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--primary)]">Interactive LiDAR Floor Sandbox</span>
+            <span class="font-mono text-[var(--muted-foreground)]">캔버스 위에서 마우스/터치를 움직여 보세요</span>
+          </div>
+          <canvas id="lidar-canvas" class="w-full h-64 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-crosshair touch-none"></canvas>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--chart-2)]">검증 레퍼런스: teamLab · 아르떼뮤지엄</div>
+          <h3 class="text-xl font-bold">로비 '7080 스마트 롤러장' & 객석 LiDAR</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            로비 팝업존 바닥에 2D LiDAR와 단초점 프로젝터를 설치해 관객 발걸음에 따라 네온 궤적이 펼쳐지는 체험존을 구축하고, 본 공연에서는 관객 함성과 움직임을 무대 LED와 실시간 동기화합니다.
+          </p>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">스폰서십 수익화:</strong> 로비 체험존 네이밍·브랜드 부스 결합으로 기업 협찬 단가 상승</span></li>
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">셋업 효율:</strong> 이동식 트러스 기반 1~2일 내 단기 설치 완료</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PANEL 2: ENIGMA 360 SPATIAL AUDIO -->
+      <div id="tech-panel-2" class="tech-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--primary)]">360° Object-Based Audio Dome (L-ISA / Soundscape)</span>
+            <button onclick="toggleSpatialOrbit()" id="spatial-toggle" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-mono text-[var(--foreground)] hover:border-[var(--primary)]">궤도 회전: ON</button>
+          </div>
+          <canvas id="spatial-canvas" class="w-full h-64 rounded-xl border border-[var(--border)] bg-[var(--background)]"></canvas>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--chart-3)]">검증 레퍼런스: Las Vegas Sphere · LG아트센터</div>
+          <h3 class="text-xl font-bold">에니그마 360° 공간 음향 & 신경미학 조명</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            <em>‘Sadeness (Part I)’</em>의 그레고리안 성가·프랑스어 속삭임·신스 패드를 독립 음원 객체로 분리해 객석 360°를 회전시키고, 6~10초 호흡 주기의 블루·바이올렛 프랙탈 레이저로 압도적 몰입감을 완성합니다.
+          </p>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">비용 절감:</strong> 기존 공연장 메인 PA에 서라운드 프로세서만 Add-on 렌탈</span></li>
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">프리미엄 포지셔닝:</strong> 일반 올드팝 공연과 차원이 다른 하이엔드 예술 경험</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PANEL 3: NFC RETRO CASSETTE TICKET -->
+      <div id="tech-panel-3" class="tech-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--primary)]">Interactive 3D NFC Cassette Ticket</span>
+            <button onclick="flipCassette()" class="px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">카세트 뒤집기 / 스마트폰 태그 시뮬레이션</button>
+          </div>
+          <div class="flip-scene cursor-pointer" onclick="flipCassette()">
+            <div id="cassette-inner" class="flip-inner">
+              <!-- Front -->
+              <div class="flip-face rounded-2xl border-2 border-[var(--primary)] bg-[var(--background)] p-5 flex flex-col justify-between shadow-lg">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">SIDE A · 1981–2027</span>
+                  <span class="font-mono text-xs text-[var(--muted-foreground)]">NTAG 424 DNA · NFC</span>
+                </div>
+                <div class="flex items-center justify-center gap-8 my-2">
+                  <div class="w-14 h-14 rounded-full border-4 border-dashed border-[var(--primary)] flex items-center justify-center animate-spin" style="animation-duration: 7s;">
+                    <div class="w-4 h-4 rounded-full bg-[var(--card)] border border-[var(--border)]"></div>
+                  </div>
+                  <div class="text-center">
+                    <div class="text-sm font-extrabold tracking-widest">SANDRA SEOUL</div>
+                    <div class="text-xs text-[var(--muted-foreground)] font-mono">VIP LIMITED EDITION</div>
+                  </div>
+                  <div class="w-14 h-14 rounded-full border-4 border-dashed border-[var(--chart-3)] flex items-center justify-center animate-spin" style="animation-duration: 7s;">
+                    <div class="w-4 h-4 rounded-full bg-[var(--card)] border border-[var(--border)]"></div>
+                  </div>
+                </div>
+                <div class="flex justify-between text-xs font-mono text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">
+                  <span>RETURN DISCO IN KOREA</span>
+                  <span>클릭하여 태그 ↗</span>
+                </div>
+              </div>
+              <!-- Back (PWA Activated) -->
+              <div class="flip-face flip-back rounded-2xl border-2 border-[var(--success)] bg-[var(--background)] p-5 flex flex-col justify-between shadow-lg">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[var(--success)]">● NFC 태그 인증 완료 (App-less PWA)</span>
+                  <span class="font-mono text-xs text-[var(--muted-foreground)]">SUN 암호화 암표 차단</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-xs text-center my-2">
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-bold text-[var(--foreground)]">당일 AI 숏폼</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">종료 2시간 후 자동배포</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-bold text-[var(--foreground)]">디지털 화보</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">1981~2027 아카이브</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-bold text-[var(--foreground)]">차기 선예매</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">7080 시리즈 팬 ID</div>
+                  </div>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] text-center">
+                  별도 앱 설치 없이 카카오·네이버 1클릭 로그인 → 5060 이탈률 최소화 & 1st-Party 팬덤 DB 확보
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--success)]">단가: 개당 3,000~7,000원 (국내 원스톱 제조)</div>
+          <h3 class="text-xl font-bold">피지털(Phygital) 굿즈 & 1st-Party 데이터 자산</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            5060 세대의 아날로그 소장 욕구(미니 카세트)에 보안 NFC 칩을 결합합니다. 공연 종료 2~4시간 내 <strong class="text-[var(--foreground)]">AI 자동 편집 하이라이트 숏폼</strong>이 업로드되어 당일 밤 카카오톡·SNS 자발적 바이럴을 일으킵니다.
+          </p>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">반복 수익 자산:</strong> 1회성 공연을 넘어 후속 7080 레전드 내한 시리즈의 핵심 모객 DB로 전환</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: INTERACTIVE FINANCIAL & ROI SIMULATOR ==================== -->
+  <section id="simulator" class="border-y border-[var(--border)] bg-[var(--card)]/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">04 · INTERACTIVE FINANCIAL MODEL</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">실시간 수익성 · 손익분기점(BEP) · 투자자 ROI 시뮬레이터</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md">
+          시나리오 프리셋을 선택하거나 슬라이더를 직접 움직여 보수적 스트레스 테스트부터 아시아 확장 수익까지 검증하세요.
+        </p>
+      </div>
+
+      <!-- Preset Buttons -->
+      <div class="reveal flex flex-wrap gap-2" id="sim-presets">
+        <button onclick="applyPreset('trackA', this)" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+          Track A: 극장형 (2,000석)
+        </button>
+        <button onclick="applyPreset('trackB', this)" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          Track B: VIP 디너쇼 (800석)
+        </button>
+        <button onclick="applyPreset('hybrid', this)" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          ★ 2회차 하이브리드 (2,800석)
+        </button>
+        <button onclick="applyPreset('stress', this)" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          보수적 스트레스 (점유율 65%)
+        </button>
+        <button onclick="applyPreset('asia', this)" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          한·일·중 아시아 투어 (6회차)
+        </button>
+      </div>
+
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders Column -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">가정 변수 조정 (Parameters)</h3>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="sl-seats" class="text-[var(--muted-foreground)]">총 가용 좌석 수</label>
+              <span id="val-seats" class="font-mono font-bold text-[var(--foreground)]">2,000석</span>
+            </div>
+            <input id="sl-seats" type="range" min="600" max="12000" step="200" value="2000" class="pro-slider w-full" oninput="recalcSim()" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="sl-price" class="text-[var(--muted-foreground)]">평균 티켓 단가</label>
+              <span id="val-price" class="font-mono font-bold text-[var(--foreground)]">16만 원</span>
+            </div>
+            <input id="sl-price" type="range" min="10" max="45" step="1" value="16" class="pro-slider w-full" oninput="recalcSim()" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="sl-occ" class="text-[var(--muted-foreground)]">예상 유료 점유율 (%)</label>
+              <span id="val-occ" class="font-mono font-bold text-[var(--primary)]">85%</span>
+            </div>
+            <input id="sl-occ" type="range" min="40" max="100" step="1" value="85" class="pro-slider w-full" oninput="recalcSim()" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="sl-extra" class="text-[var(--muted-foreground)]">스폰서십 · MD · F&B 부가수익</label>
+              <span id="val-extra" class="font-mono font-bold text-[var(--foreground)]">0.8억 원</span>
+            </div>
+            <input id="sl-extra" type="range" min="0" max="6" step="0.1" value="0.8" class="pro-slider w-full" oninput="recalcSim()" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="sl-cost" class="text-[var(--muted-foreground)]">총 사업비 (개런티·대관·테크·마케팅)</label>
+              <span id="val-cost" class="font-mono font-bold text-[var(--foreground)]">2.4억 원</span>
+            </div>
+            <input id="sl-cost" type="range" min="1.2" max="14" step="0.1" value="2.4" class="pro-slider w-full" oninput="recalcSim()" />
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="sl-invest" class="text-[var(--primary)] font-semibold">투자자 출자금 (지분 비례 배분)</label>
+              <span id="val-invest" class="font-mono font-bold text-[var(--primary)]">1.0억 원</span>
+            </div>
+            <input id="sl-invest" type="range" min="0.3" max="5" step="0.1" value="1.0" class="pro-slider w-full" oninput="recalcSim()" />
+          </div>
+        </div>
+
+        <!-- Output & Live SVG Chart Column -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <!-- KPI Result Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">총 예상 매출</div>
+              <div id="out-rev" class="text-xl font-extrabold font-mono tabular-nums mt-1 text-[var(--foreground)]">3.52억</div>
+              <div id="out-ticket" class="text-xs text-[var(--muted-foreground)] mt-0.5">티켓 2.72억</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">예상 영업이익</div>
+              <div id="out-profit" class="text-xl font-extrabold font-mono tabular-nums mt-1 text-[var(--success)]">+1.12억</div>
+              <div id="out-margin" class="text-xs text-[var(--success)] mt-0.5">마진율 31.8%</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">순수 BEP 점유율</div>
+              <div id="out-bep" class="text-xl font-extrabold font-mono tabular-nums mt-1 text-[var(--primary)]">50.0%</div>
+              <div id="out-bep-seats" class="text-xs text-[var(--muted-foreground)] mt-0.5">1,000석 (부가제외)</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4">
+              <div class="text-xs text-[var(--primary)] font-semibold">투자자 예상 ROI</div>
+              <div id="out-roi" class="text-xl font-extrabold font-mono tabular-nums mt-1 text-[var(--primary)]">+46.7%</div>
+              <div id="out-payout" class="text-xs text-[var(--muted-foreground)] mt-0.5">회수 1.47억 원</div>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Waterfall + BEP Curve -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[var(--foreground)]">점유율별 손익 시뮬레이션 커브 & 수익 워터폴</span>
+              <span id="risk-badge" class="px-2.5 py-0.5 rounded-full font-semibold bg-[var(--secondary)] text-[var(--success)]">안정적 흑자 구간</span>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg id="bep-svg" viewBox="0 0 600 220" class="w-full min-w-[420px] h-52"></svg>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2 border-t border-[var(--border)] pt-2.5">
+              <span>* 투자자 회수액 = 원금 우선 회수 후 잔여 순이익의 출자 지분 비례 배분 기준 (협의 가능)</span>
+              <span id="out-share" class="font-mono text-[var(--foreground)]">출자 비중: 41.7%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: EAST ASIA EXPANSION MAP ==================== -->
+  <section id="asia" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">05 · SCALABILITY & UPSIDE</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">서울 쇼케이스 → 한·일·중 트라이앵글 투어 확장</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md">
+        지도 위의 도시 노드를 클릭하면 각 권역의 산드라 역사적 팬덤과 수익 확장 전략을 확인할 수 있습니다.
+      </p>
+    </div>
+
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Interactive SVG Map -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 relative overflow-hidden">
+        <svg viewBox="0 0 620 340" class="w-full h-72 sm:h-80">
+          <!-- Subtle grid -->
+          <defs>
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--border)" stroke-width="0.6" opacity="0.55"/>
+            </pattern>
+          </defs>
+          <rect width="620" height="340" fill="url(#grid)" rx="12"/>
+
+          <!-- Stylized East Asia landmass silhouettes -->
+          <path d="M 55 40 Q 170 25 260 80 L 280 155 Q 230 220 185 265 L 80 280 Q 45 200 55 40 Z" fill="var(--background)" stroke="var(--border)" stroke-width="1.2"/>
+          <!-- Korea -->
+          <path d="M 315 95 L 350 100 L 360 155 L 330 175 L 312 145 Z" fill="color-mix(in srgb, var(--primary) 16%, var(--background))" stroke="var(--primary)" stroke-width="1.5"/>
+          <!-- Japan -->
+          <path d="M 435 70 Q 495 95 515 150 Q 485 190 430 205 L 415 180 Q 455 155 460 115 Z" fill="var(--background)" stroke="var(--border)" stroke-width="1.2"/>
+          <!-- Taiwan -->
+          <path d="M 275 235 Q 290 245 282 272 Q 268 265 275 235 Z" fill="var(--background)" stroke="var(--border)" stroke-width="1.2"/>
+
+          <!-- Flight Arcs from Seoul (336, 128) -->
+          <path d="M 336 128 Q 415 95 478 148" fill="none" stroke="var(--primary)" stroke-width="2" class="flight-arc"/>
+          <path d="M 336 128 Q 270 140 232 182" fill="none" stroke="var(--chart-2)" stroke-width="2" class="flight-arc"/>
+          <path d="M 336 128 Q 325 195 280 250" fill="none" stroke="var(--chart-3)" stroke-width="2" class="flight-arc"/>
+          <path d="M 336 128 Q 265 225 202 272" fill="none" stroke="var(--chart-4)" stroke-width="2" class="flight-arc"/>
+
+          <!-- Interactive Nodes -->
+          <g class="cursor-pointer" onclick="selectCity('seoul')">
+            <circle cx="336" cy="128" r="16" fill="var(--primary)" opacity="0.22"/>
+            <circle cx="336" cy="128" r="7" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+            <text x="336" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">SEOUL (HUB)</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectCity('tokyo')">
+            <circle cx="478" cy="148" r="14" fill="var(--chart-1)" opacity="0.2"/>
+            <circle cx="478" cy="148" r="6.5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"/>
+            <text x="478" y="172" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">TOKYO · OSAKA</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectCity('shanghai')">
+            <circle cx="232" cy="182" r="13" fill="var(--chart-2)" opacity="0.2"/>
+            <circle cx="232" cy="182" r="6" fill="var(--chart-2)" stroke="var(--background)" stroke-width="2"/>
+            <text x="195" y="175" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="700">SHANGHAI</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectCity('taipei')">
+            <circle cx="280" cy="250" r="13" fill="var(--chart-3)" opacity="0.2"/>
+            <circle cx="280" cy="250" r="6" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"/>
+            <text x="302" y="256" text-anchor="start" fill="var(--foreground)" font-size="12" font-weight="700">TAIPEI</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectCity('macau')">
+            <circle cx="202" cy="272" r="13" fill="var(--chart-4)" opacity="0.2"/>
+            <circle cx="202" cy="272" r="6" fill="var(--chart-4)" stroke="var(--background)" stroke-width="2"/>
+            <text x="198" y="296" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">MACAU · HK</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- City Info Panel -->
+      <div id="city-panel" class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 flex flex-col justify-between space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: ROADMAP & INVESTMENT TERMS ==================== -->
+  <section id="terms" class="border-t border-[var(--border)] bg-[var(--card)]/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">06 · ROADMAP & PARTICIPATION</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">추진 로드맵 및 투자·스폰서십 참여 구조</h2>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">티켓 예매 15일 조기화 트렌드 반영</span>
+      </div>
+
+      <!-- 4-Step Timeline -->
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2 relative">
+          <div class="text-xs font-mono font-bold text-[var(--primary)]">PHASE 01 · 2026 Q4</div>
+          <h3 class="text-sm font-bold">아티스트 계약 & MBC MOU</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">산드라·자체 밴드 일정 확정, 서울 중형 베뉴(블루스퀘어·세종문화회관·하얏트) 대관 및 MBC 아카이브 제휴 체결.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-[var(--chart-2)]">PHASE 02 · 2027 Q1</div>
+          <h3 class="text-sm font-bold">테크 프로덕션 & 스폰서 유치</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">AI 1981 홀로그램 복원, NFC 카세트 제작, 금융(PB)·헬스케어·수입차·주류 브랜드 스폰서십 패키지 확정.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-[var(--chart-3)]">PHASE 03 · 2027 Q2</div>
+          <h3 class="text-sm font-bold">조기 티켓 오픈 & 미디어 캠페인</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">지상파·라디오(배철수의 음악캠프) 집중 노출 및 4060/2030 타겟 디지털 캠페인으로 조기 매진(BEP 선달성).</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--primary)] rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-[var(--success)]">PHASE 04 · 2027 H2</div>
+          <h3 class="text-sm font-bold">서울 본공연 & 아시아 투어 정산</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">서울 2-Track 공연 개최, NFC 1st-Party 팬덤 DB 구축, 수익 정산 및 일본·중화권 연계 투어 우선 참여권 부여.</p>
+        </div>
+      </div>
+
+      <!-- Investment Tiers -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="tilt-card bg-[var(--card)] border border-[var(--primary)] rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[var(--primary)] uppercase">Lead Investor</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">추천</span>
+            </div>
+            <div class="text-2xl font-extrabold font-mono">1.0억 ~ 1.5억 원</div>
+            <p class="text-xs text-[var(--muted-foreground)]">서울 공연 핵심 제작 투자 + 아시아 투어 우선 투자권</p>
+            <ul class="space-y-2 pt-3 text-xs text-[var(--muted-foreground)]">
+              <li>• 티켓·부가수익 원금 우선 상환 구조 협의</li>
+              <li>• 영업이익 지분 비례 배분 (목표 ROI 35~50%+)</li>
+              <li>• 한·일·중 연계 투어 동일 조건 우선 참여권</li>
+              <li>• VIP 디너쇼 테이블 & 백스테이지 Meet & Greet</li>
+            </ul>
+          </div>
+          <button onclick="openIRModal('Lead Investor (1.0억~1.5억 원)')" class="w-full py-2.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            리드 투자 조건서 요청
+          </button>
+        </div>
+
+        <div class="tilt-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[var(--chart-2)] uppercase">Co-Investor</div>
+            <div class="text-2xl font-extrabold font-mono">3,000만 ~ 9,000만 원</div>
+            <p class="text-xs text-[var(--muted-foreground)]">프로젝트 펀드·엔젤 공동 투자 참여</p>
+            <ul class="space-y-2 pt-3 text-xs text-[var(--muted-foreground)]">
+              <li>• 에스크로 계좌 기반 투명한 정산 관리</li>
+              <li>• BEP 50% 초과 구간 비례 수익 배분</li>
+              <li>• NFC 카세트 한정판 & VIP 초대권 패키지</li>
+              <li>• 분기별 제작·예매 현황 대시보드 공유</li>
+            </ul>
+          </div>
+          <button onclick="openIRModal('Co-Investor (3,000만~9,000만 원)')" class="w-full py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
+            공동 투자 안내 요청
+          </button>
+        </div>
+
+        <div class="tilt-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[var(--chart-3)] uppercase">Title / Brand Sponsor</div>
+            <div class="text-2xl font-extrabold font-mono">5,000만 원 ~ 협의</div>
+            <p class="text-xs text-[var(--muted-foreground)]">금융(PB)·헬스케어·수입차·프리미엄 주류 브랜드</p>
+            <ul class="space-y-2 pt-3 text-xs text-[var(--muted-foreground)]">
+              <li>• 로비 LiDAR '7080 스마트 롤러장' 네이밍 독점</li>
+              <li>• 5060 VIP 고객 초청 디너쇼 프라이빗 라운지</li>
+              <li>• NFC PWA 플랫폼 내 브랜드 배너·쿠폰 연동</li>
+              <li>• MBC 아카이브 연계 홍보물 공식 로고 노출</li>
+            </ul>
+          </div>
+          <button onclick="openIRModal('Title / Brand Sponsor')" class="w-full py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
+            스폰서십 제안서 요청
+          </button>
+        </div>
+      </div>
+
+      <footer class="pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+        <div>© 2026–2027 Return Disco in Korea Project · Sandra 45th Anniversary Seoul Concert</div>
+        <div>본 제안서의 시뮬레이션 수치는 기획 검토용 추정치이며, 실제 계약 조건에 따라 변동될 수 있습니다.</div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== IR INQUIRY MODAL ==================== -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">투자자 미팅 · 상세 IR 자료 요청</h3>
+        <button onclick="closeIRModal()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">관심 참여 유형</label>
+          <input id="ir-tier" type="text" value="Lead Investor (1.0억~1.5억 원)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">기관명 / 성함</label>
+          <input id="ir-name" type="text" placeholder="예: 홍길동 파트너 (OO벤처스)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </div>
+        <div>
+          <label class="block text-[var(--muted-foreground)] mb-1">현재 시뮬레이션 요약 (자동 첨부)</label>
+          <textarea id="ir-summary" rows="3" readonly class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] font-mono"></textarea>
+        </div>
+      </div>
+      <div id="ir-feedback" class="hidden p-3 rounded-lg bg-[var(--secondary)] text-[var(--success)] text-xs font-semibold">
+        ✓ IR 미팅 브리프가 생성되었습니다. (클립보드에 복사 완료)
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeIRModal()" class="px-4 py-2 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)]">닫기</button>
+        <button onclick="submitIR()" class="px-4 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">브리프 복사 & 요청</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. THEME HELPER (Live sync with host themechange)
+    // =========================================================================
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = (v, fb) => (s.getPropertyValue(v) || '').trim() || fb;
+      return {
+        bg: get('--background', '#0b0d14'),
+        card: get('--card', '#141824'),
+        fg: get('--foreground', '#f1f5f9'),
+        muted: get('--muted-foreground', '#94a3b8'),
+        border: get('--border', '#263044'),
+        primary: get('--primary', '#3b82f6'),
+        c1: get('--chart-1', '#3b82f6'),
+        c2: get('--chart-2', '#10b981'),
+        c3: get('--chart-3', '#a855f7'),
+        c4: get('--chart-4', '#f59e0b'),
+        success: get('--success', '#22c55e'),
+        warning: get('--warning', '#f59e0b'),
+        error: get('--error', '#ef4444'),
+        isLight: document.documentElement.classList.contains('light')
+      };
+    }
+    let TC = getThemeColors();
+    function toggleTheme() {
+      const isLight = document.documentElement.classList.toggle('light');
+      document.getElementById('theme-btn').textContent = isLight ? '🌙' : '☀️';
+      window.dispatchEvent(new Event('themechange'));
+    }
+
+    window.addEventListener('themechange', () => {
+      TC = getThemeColors();
+      recalcSim();
+    });
+
+    // =========================================================================
+    // 2. HERO 3D DISCO BALL + VOLUMETRIC BEAMS + PARTICLES + 120 BPM AUDIO
+    // =========================================================================
+    const heroCanvas = document.getElementById('hero-canvas');
+    const hCtx = heroCanvas.getContext('2d');
+    const specCanvas = document.getElementById('spectrum-canvas');
+    const sCtx = specCanvas.getContext('2d');
+    let mouse = { x: 0.5, y: 0.5 };
+
+    function resizeHero() {
+      const r = heroCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = r.width * dpr;
+      heroCanvas.height = r.height * dpr;
+      hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const sr = specCanvas.getBoundingClientRect();
+      specCanvas.width = sr.width * dpr;
+      specCanvas.height = sr.height * dpr;
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeHero);
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX / window.innerWidth;
+      mouse.y = e.clientY / window.innerHeight;
+    });
+
+    // Build 3D disco ball facets
+    const facets = [];
+    for (let lat = -70; lat <= 70; lat += 14) {
+      const phi = (lat * Math.PI) / 180;
+      const ringCount = Math.max(8, Math.round(24 * Math.cos(phi)));
+      for (let i = 0; i < ringCount; i++) {
+        const theta = (i / ringCount) * Math.PI * 2;
+        facets.push({
+          x: Math.cos(phi) * Math.cos(theta),
+          y: Math.sin(phi),
+          z: Math.cos(phi) * Math.sin(theta),
+          sparkle: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    // Floating stardust particles
+    const particles = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2 + 0.8,
+      vx: (Math.random() - 0.5) * 0.00035,
+      vy: -Math.random() * 0.0004 - 0.0001,
+      a: Math.random() * 0.6 + 0.2
+    }));
+
+    // Optional Web Audio 120 BPM subtle synth pulse
+    let audioCtx = null, audioOn = false, beatTimer = null, beatEnergy = 0;
+    function toggleAudioPulse() {
+      const dot = document.getElementById('audio-dot');
+      const status = document.getElementById('spectrum-status');
+      if (!audioOn) {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          audioOn = true;
+          dot.style.background = TC.success;
+          status.textContent = '120 BPM AUDIO ON';
+          let step = 0;
+          const notes = [110, 110, 130.81, 146.83, 110, 164.81, 146.83, 130.81]; // A2 euro-disco bassline
+          beatTimer = setInterval(() => {
+            if (!audioOn || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            // Soft synth bass
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(notes[step % notes.length], now);
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(520, now);
+            filter.frequency.exponentialRampToValueAtTime(140, now + 0.22);
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+            osc.connect(filter).connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+            beatEnergy = 1.0;
+            step++;
+          }, 250); // 120 BPM eighth-notes
+        } catch (e) { audioOn = false; }
+      } else {
+        audioOn = false;
+        clearInterval(beatTimer);
+        dot.style.background = TC.muted;
+        status.textContent = 'VISUAL PULSE';
+      }
+    }
+
+    let tHero = 0;
+    function drawHero() {
+      tHero += 0.014;
+      beatEnergy = Math.max(0, beatEnergy * 0.91);
+      const pulse = audioOn ? beatEnergy : (Math.sin(tHero * 4.2) * 0.5 + 0.5) * 0.65;
+
+      const w = heroCanvas.parentElement.clientWidth;
+      const h = heroCanvas.parentElement.clientHeight;
+      hCtx.clearRect(0, 0, w, h);
+
+      // Volumetric stage beams
+      const bx = w * (0.72 + (mouse.x - 0.5) * 0.08);
+      const by = h * (0.28 + (mouse.y - 0.5) * 0.06);
+      for (let i = 0; i < 4; i++) {
+        const angle = tHero * 0.35 + i * 1.55;
+        const grad = hCtx.createLinearGradient(bx, by, bx + Math.cos(angle) * 420, by + Math.sin(angle) * 420);
+        grad.addColorStop(0, TC.isLight ? 'rgba(59,130,246,0.10)' : 'rgba(59,130,246,0.16)');
+        grad.addColorStop(1, 'transparent');
+        hCtx.fillStyle = grad;
+        hCtx.beginPath();
+        hCtx.moveTo(bx, by);
+        hCtx.lineTo(bx + Math.cos(angle - 0.16) * 520, by + Math.sin(angle - 0.16) * 520);
+        hCtx.lineTo(bx + Math.cos(angle + 0.16) * 520, by + Math.sin(angle + 0.16) * 520);
+        hCtx.closePath();
+        hCtx.fill();
+      }
+
+      // 3D Rotating Disco Ball
+      const radius = Math.min(w, h) * 0.17 + pulse * 4;
+      const rotY = tHero * 0.65 + (mouse.x - 0.5) * 0.8;
+      const rotX = 0.25 + (mouse.y - 0.5) * 0.4;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      for (const f of facets) {
+        const x1 = f.x * cosY - f.z * sinY;
+        const z1 = f.x * sinY + f.z * cosY;
+        const y2 = f.y * cosX - z1 * sinX;
+        const z2 = f.y * sinX + z1 * cosX;
+        if (z2 < -0.15) continue;
+        const px = bx + x1 * radius;
+        const py = by + y2 * radius;
+        const lum = Math.max(0.12, (z2 + 0.2) * (0.65 + 0.35 * Math.sin(tHero * 3 + f.sparkle)));
+        const sz = (3.4 + z2 * 2.4) * (radius / 85);
+        hCtx.fillStyle = (f.sparkle > 4.6)
+          ? TC.c3
+          : (f.sparkle > 2.4 ? TC.primary : TC.c4);
+        hCtx.globalAlpha = lum * (TC.isLight ? 0.32 : 0.48);
+        hCtx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+      }
+      hCtx.globalAlpha = 1;
+
+      // Floating stardust
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+        if (p.x < 0) p.x = 1;
+        if (p.x > 1) p.x = 0;
+        hCtx.beginPath();
+        hCtx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        hCtx.fillStyle = TC.primary;
+        hCtx.globalAlpha = p.a * (TC.isLight ? 0.25 : 0.45);
+        hCtx.fill();
+      }
+      hCtx.globalAlpha = 1;
+
+      // Draw 32-band Spectrum
+      const sw = specCanvas.clientWidth;
+      const sh = specCanvas.clientHeight;
+      sCtx.clearRect(0, 0, sw, sh);
+      const bars = 32;
+      const gap = 3;
+      const bw = Math.max(2, (sw - gap * (bars + 1)) / bars);
+      for (let i = 0; i < bars; i++) {
+        const wave = Math.sin(tHero * 5.2 + i * 0.42) * 0.5 + 0.5;
+        const bell = Math.sin((i / (bars - 1)) * Math.PI);
+        const bh = Math.max(4, (wave * 0.55 + pulse * 0.45) * bell * (sh - 10));
+        const x = gap + i * (bw + gap);
+        sCtx.fillStyle = i % 3 === 0 ? TC.primary : (i % 3 === 1 ? TC.c3 : TC.c2);
+        sCtx.globalAlpha = 0.85;
+        sCtx.fillRect(x, sh - bh - 4, bw, bh);
+      }
+      sCtx.globalAlpha = 1;
+
+      requestAnimationFrame(drawHero);
+    }
+
+    // =========================================================================
+    // 3. SCROLL PROGRESS, REVEAL, COUNTERS, BARS & 3D TILT CARDS
+    // =========================================================================
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+      // Active nav highlight
+      const sections = ['thesis', 'market', 'tech', 'simulator', 'asia', 'terms'];
+      let current = '';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
+      }
+      document.querySelectorAll('.nav-pill').forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('visible');
+          en.target.querySelectorAll('.bar-fill').forEach((b) => {
+            b.style.width = b.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // Animate KPI Counters
+    document.querySelectorAll('.counter').forEach((el) => {
+      const target = parseFloat(el.dataset.target);
+      const dec = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const dur = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = (target * eased).toFixed(dec);
+        el.textContent = prefix + (dec === 0 ? Number(val).toLocaleString() : val) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    // 3D Tilt Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -8;
+        const ry = ((x / r.width) - 0.5) * 8;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // =========================================================================
+    // 4. VENUE COMPARISON SWITCHER
+    // =========================================================================
+    const venueData = {
+      mid: {
+        title: '서울 도심 중형 극장 · 프리미엄 호텔',
+        venues: '블루스퀘어 마스터카드홀, 세종문화회관 대극장, 그랜드 하얏트/워커힐',
+        cap: '1,500 ~ 3,000석 (디너쇼 800석)',
+        badge: '최적 추천 (Recommended)',
+        badgeColor: 'var(--success)',
+        scores: [
+          { label: '도심 접근성 (5060 관객)', val: 96, color: 'var(--success)' },
+          { label: '원가 통제 · 빠른 BEP', val: 92, color: 'var(--primary)' },
+          { label: '예상 순이익률 (ROI)', val: 90, color: 'var(--chart-3)' }
+        ],
+        note: '자체 전속 밴드와 4대 렌탈 테크 연출에 가장 이상적인 규모. 동절기 무관 사계절 대관 및 2-Track(극장+VIP 디너쇼) 병행 가능.'
+      },
+      arena: {
+        title: '전용 아레나 (영종도 외곽)',
+        venues: '인스파이어 아레나 등',
+        cap: '약 15,000석',
+        badge: '보류 (Hold)',
+        badgeColor: 'var(--warning)',
+        scores: [
+          { label: '도심 접근성 (5060 관객)', val: 42, color: 'var(--warning)' },
+          { label: '원가 통제 · 빠른 BEP', val: 48, color: 'var(--warning)' },
+          { label: '예상 순이익률 (ROI)', val: 55, color: 'var(--chart-2)' }
+        ],
+        note: '음향·연출 인프라는 최상급이나, 핵심 타겟인 5060 액티브 시니어 기준 영종도 이동 부담과 대규모 모객 리스크 존재.'
+      },
+      stadium: {
+        title: '초대형 야외 스타디움',
+        venues: '고양종합운동장, 인천문학경기장',
+        cap: '30,000 ~ 50,000석',
+        badge: '부적합 (High Risk)',
+        badgeColor: 'var(--error)',
+        scores: [
+          { label: '도심 접근성 (5060 관객)', val: 30, color: 'var(--error)' },
+          { label: '원가 통제 · 빠른 BEP', val: 20, color: 'var(--error)' },
+          { label: '예상 순이익률 (ROI)', val: 25, color: 'var(--error)' }
+        ],
+        note: '수십억 원대 제작비·물류비 리스크 및 동절기 야외 대관 불가. 고환율 환경에서 중견 레전드 아티스트 단독 모델로는 수익성 취약.'
+      }
+    };
+
+    function selectVenue(key) {
+      document.querySelectorAll('.venue-tab').forEach((btn) => {
+        const active = btn.dataset.venue === key;
+        btn.style.background = active ? 'var(--primary)' : 'var(--background)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+      const d = venueData[key];
+      document.getElementById('venue-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <div class="text-sm font-bold">${d.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${d.venues} · <span class="font-mono text-[var(--foreground)]">${d.cap}</span></div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--background)] border border-[var(--border)]" style="color:${d.badgeColor}">${d.badge}</span>
+        </div>
+        <div class="space-y-3 text-xs">
+          ${d.scores.map(s => `
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-[var(--muted-foreground)]">${s.label}</span>
+                <span class="font-mono font-bold">${s.val} / 100</span>
+              </div>
+              <div class="h-2 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${s.val}%; background:${s.color}"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] p-3.5 rounded-xl border border-[var(--border)] leading-relaxed">${d.note}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 5. 4-PILLAR TECH SANDBOXES
+    // =========================================================================
+    function switchTechTab(idx) {
+      document.querySelectorAll('.tech-tab').forEach((b, i) => {
+        const active = i === idx;
+        b.style.background = active ? 'var(--primary)' : 'var(--card)';
+        b.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        b.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+      document.querySelectorAll('.tech-panel').forEach((p, i) => {
+        p.classList.toggle('hidden', i !== idx);
+      });
+      if (idx === 1) resizeLidar();
+      if (idx === 2) resizeSpatial();
+    }
+
+    // 5-0: Hologram Split
+    function updateHoloSplit(val) {
+      document.getElementById('holo-overlay').style.clipPath = `inset(0 0 0 ${val}%)`;
+      document.getElementById('holo-divider').style.left = `${val}%`;
+    }
+
+    // 5-1: LiDAR Interactive Canvas
+    const lidarCanvas = document.getElementById('lidar-canvas');
+    const lCtx = lidarCanvas.getContext('2d');
+    const ripples = [];
+    function resizeLidar() {
+      const r = lidarCanvas.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      lidarCanvas.width = r.width * dpr;
+      lidarCanvas.height = r.height * dpr;
+      lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function addLidarPoint(e) {
+      const r = lidarCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      ripples.push({ x: clientX - r.left, y: clientY - r.top, rad: 4, alpha: 0.95, hue: ripples.length % 3 });
+      if (ripples.length > 36) ripples.shift();
+    }
+    lidarCanvas.addEventListener('mousemove', addLidarPoint);
+    lidarCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); addLidarPoint(e); }, { passive: false });
+
+    function drawLidar() {
+      const w = lidarCanvas.clientWidth, h = lidarCanvas.clientHeight;
+      if (w > 0 && h > 0) {
+        lCtx.clearRect(0, 0, w, h);
+        // Grid dots
+        lCtx.fillStyle = TC.border;
+        for (let x = 16; x < w; x += 28) {
+          for (let y = 16; y < h; y += 28) {
+            lCtx.fillRect(x, y, 2, 2);
+          }
+        }
+        // Auto ripple if empty
+        if (ripples.length < 3 && Math.random() < 0.04) {
+          ripples.push({ x: Math.random() * w, y: Math.random() * h, rad: 6, alpha: 0.75, hue: Math.floor(Math.random() * 3) });
+        }
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.rad += 2.2;
+          rp.alpha *= 0.955;
+          lCtx.beginPath();
+          lCtx.arc(rp.x, rp.y, rp.rad, 0, Math.PI * 2);
+          lCtx.strokeStyle = rp.hue === 0 ? TC.primary : (rp.hue === 1 ? TC.c3 : TC.c2);
+          lCtx.lineWidth = 2;
+          lCtx.globalAlpha = rp.alpha;
+          lCtx.stroke();
+          if (rp.alpha < 0.04) ripples.splice(i, 1);
+        }
+        lCtx.globalAlpha = 1;
+      }
+      requestAnimationFrame(drawLidar);
+    }
+
+    // 5-2: 360 Spatial Audio Visualizer
+    const spCanvas = document.getElementById('spatial-canvas');
+    const spCtx = spCanvas.getContext('2d');
+    let spRunning = true, spAngle = 0;
+    function toggleSpatialOrbit() {
+      spRunning = !spRunning;
+      document.getElementById('spatial-toggle').textContent = '궤도 회전: ' + (spRunning ? 'ON' : 'PAUSED');
+    }
+    function resizeSpatial() {
+      const r = spCanvas.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      spCanvas.width = r.width * dpr;
+      spCanvas.height = r.height * dpr;
+      spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function drawSpatial() {
+      const w = spCanvas.clientWidth, h = spCanvas.clientHeight;
+      if (w > 0 && h > 0) {
+        if (spRunning) spAngle += 0.018;
+        spCtx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2;
+        const maxR = Math.min(w, h) * 0.42;
+
+        // Concentric dome rings
+        [0.35, 0.68, 1.0].forEach((m) => {
+          spCtx.beginPath();
+          spCtx.arc(cx, cy, maxR * m, 0, Math.PI * 2);
+          spCtx.strokeStyle = TC.border;
+          spCtx.lineWidth = 1;
+          spCtx.stroke();
+        });
+
+        // Audience center
+        spCtx.beginPath();
+        spCtx.arc(cx, cy, 16, 0, Math.PI * 2);
+        spCtx.fillStyle = TC.card;
+        spCtx.strokeStyle = TC.primary;
+        spCtx.lineWidth = 2;
+        spCtx.fill();
+        spCtx.stroke();
+        spCtx.fillStyle = TC.fg;
+        spCtx.font = 'bold 11px sans-serif';
+        spCtx.textAlign = 'center';
+        spCtx.fillText('객석', cx, cy + 4);
+
+        // 3 Sound Objects orbiting
+        const objs = [
+          { name: 'Gregorian Chant', r: maxR * 0.95, spd: 1.0, off: 0, col: TC.c3 },
+          { name: 'Sandra Whisper', r: maxR * 0.68, spd: -1.3, off: 2.1, col: TC.primary },
+          { name: 'Synth Pad 360°', r: maxR * 0.82, spd: 0.7, off: 4.2, col: TC.c2 }
+        ];
+        objs.forEach((o) => {
+          const a = spAngle * o.spd + o.off;
+          const ox = cx + Math.cos(a) * o.r;
+          const oy = cy + Math.sin(a) * o.r;
+          spCtx.beginPath();
+          spCtx.moveTo(cx, cy);
+          spCtx.lineTo(ox, oy);
+          spCtx.strokeStyle = o.col;
+          spCtx.globalAlpha = 0.35;
+          spCtx.stroke();
+          spCtx.globalAlpha = 1;
+
+          spCtx.beginPath();
+          spCtx.arc(ox, oy, 8, 0, Math.PI * 2);
+          spCtx.fillStyle = o.col;
+          spCtx.fill();
+
+          spCtx.fillStyle = TC.fg;
+          spCtx.font = '12px sans-serif';
+          spCtx.fillText(o.name, ox, oy - 13);
+        });
+      }
+      requestAnimationFrame(drawSpatial);
+    }
+
+    // 5-3: Cassette Flip
+    function flipCassette() {
+      document.getElementById('cassette-inner').classList.toggle('flipped');
+    }
+
+    // =========================================================================
+    // 6. FINANCIAL & ROI SIMULATOR + DYNAMIC SVG BEP CHART
+    // =========================================================================
+    const presets = {
+      trackA: { seats: 2000, price: 16, occ: 85, extra: 0.8, cost: 2.4, invest: 1.0 },
+      trackB: { seats: 800,  price: 38, occ: 88, extra: 1.2, cost: 2.5, invest: 1.0 },
+      hybrid: { seats: 2800, price: 22, occ: 86, extra: 1.8, cost: 4.2, invest: 1.5 },
+      stress: { seats: 2000, price: 15, occ: 65, extra: 0.6, cost: 2.4, invest: 1.0 },
+      asia:   { seats: 10000, price: 19, occ: 84, extra: 4.5, cost: 11.5, invest: 3.0 }
+    };
+
+    function applyPreset(key, btn) {
+      document.querySelectorAll('.preset-btn').forEach((b) => {
+        b.style.background = 'var(--card)';
+        b.style.color = 'var(--muted-foreground)';
+        b.style.borderColor = 'var(--border)';
+      });
+      if (btn) {
+        btn.style.background = 'var(--primary)';
+        btn.style.color = 'var(--primary-foreground)';
+        btn.style.borderColor = 'var(--primary)';
+      }
+      const p = presets[key];
+      document.getElementById('sl-seats').value = p.seats;
+      document.getElementById('sl-price').value = p.price;
+      document.getElementById('sl-occ').value = p.occ;
+      document.getElementById('sl-extra').value = p.extra;
+      document.getElementById('sl-cost').value = p.cost;
+      document.getElementById('sl-invest').value = p.invest;
+      recalcSim();
+    }
+
+    let lastSimSummary = '';
+    function recalcSim() {
+      const seats = parseFloat(document.getElementById('sl-seats').value);
+      const price = parseFloat(document.getElementById('sl-price').value); // 만원
+      const occ = parseFloat(document.getElementById('sl-occ').value); // %
+      const extra = parseFloat(document.getElementById('sl-extra').value); // 억원
+      const cost = parseFloat(document.getElementById('sl-cost').value); // 억원
+      const invest = Math.min(cost, parseFloat(document.getElementById('sl-invest').value));
+
+      document.getElementById('val-seats').textContent = seats.toLocaleString() + '석';
+      document.getElementById('val-price').textContent = price + '만 원';
+      document.getElementById('val-occ').textContent = occ + '%';
+      document.getElementById('val-extra').textContent = extra.toFixed(1) + '억 원';
+      document.getElementById('val-cost').textContent = cost.toFixed(1) + '억 원';
+      document.getElementById('val-invest').textContent = invest.toFixed(1) + '억 원';
+
+      const maxTicketRev = (seats * price) / 10000; // 억원
+      const ticketRev = maxTicketRev * (occ / 100);
+      const totalRev = ticketRev + extra;
+      const profit = totalRev - cost;
+      const margin = totalRev > 0 ? (profit / totalRev) * 100 : 0;
+
+      // Ticket-only BEP (against total cost minus extra? standard pure ticket BEP = (cost - extra)/maxTicketRev, also show pure cost)
+      const pureBepPct = maxTicketRev > 0 ? ((cost - extra) / maxTicketRev) * 100 : 999;
+      const clampedBep = Math.max(0, pureBepPct);
+      const bepSeats = Math.ceil(seats * (clampedBep / 100));
+
+      const share = cost > 0 ? (invest / cost) : 0;
+      const investorProfit = profit * share;
+      const investorPayout = Math.max(0, invest + investorProfit);
+      const investorRoi = invest > 0 ? (investorProfit / invest) * 100 : 0;
+
+      document.getElementById('out-rev').textContent = totalRev.toFixed(2) + '억';
+      document.getElementById('out-ticket').textContent = '티켓 ' + ticketRev.toFixed(2) + '억';
+
+      const profitEl = document.getElementById('out-profit');
+      profitEl.textContent = (profit >= 0 ? '+' : '') + profit.toFixed(2) + '억';
+      profitEl.style.color = profit >= 0 ? 'var(--success)' : 'var(--error)';
+
+      const marginEl = document.getElementById('out-margin');
+      marginEl.textContent = '마진율 ' + margin.toFixed(1) + '%';
+      marginEl.style.color = profit >= 0 ? 'var(--success)' : 'var(--error)';
+
+      document.getElementById('out-bep').textContent = clampedBep > 100 ? '100%+' : clampedBep.toFixed(1) + '%';
+      document.getElementById('out-bep-seats').textContent = clampedBep > 100 ? '티켓+부가수익 부족' : bepSeats.toLocaleString() + '석 도달 시 흑자';
+
+      const roiEl = document.getElementById('out-roi');
+      roiEl.textContent = (investorRoi >= 0 ? '+' : '') + investorRoi.toFixed(1) + '%';
+      roiEl.style.color = investorRoi >= 0 ? 'var(--primary)' : 'var(--error)';
+      document.getElementById('out-payout').textContent = '회수 ' + investorPayout.toFixed(2) + '억 원';
+      document.getElementById('out-share').textContent = `출자 비중: ${(share * 100).toFixed(1)}%`;
+
+      const badge = document.getElementById('risk-badge');
+      if (margin >= 28) {
+        badge.textContent = '고마진 우수 구간';
+        badge.style.color = 'var(--success)';
+      } else if (profit >= 0) {
+        badge.textContent = '안정적 흑자 구간';
+        badge.style.color = 'var(--primary)';
+      } else {
+        badge.textContent = '손실 주의 (단가/스폰서 보강 필요)';
+        badge.style.color = 'var(--error)';
+      }
+
+      lastSimSummary = `좌석 ${seats.toLocaleString()}석 / 단가 ${price}만원 / 점유율 ${occ}% / 총매출 ${totalRev.toFixed(2)}억 / 영업이익 ${profit >= 0 ? '+' : ''}${profit.toFixed(2)}억 (마진 ${margin.toFixed(1)}%) / 출자 ${invest.toFixed(1)}억 기준 예상 ROI ${investorRoi.toFixed(1)}%`;
+
+      drawBepSvg(maxTicketRev, extra, cost, occ, clampedBep, totalRev);
+    }
+
+    function drawBepSvg(maxTicketRev, extra, cost, occ, bepPct, totalRev) {
+      const svg = document.getElementById('bep-svg');
+      const padL = 48, padR = 24, padT = 22, padB = 34;
+      const W = 600, H = 220;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      const maxY = Math.max(maxTicketRev + extra, cost) * 1.15;
+
+      const xOf = (pct) => padL + (pct / 100) * iw;
+      const yOf = (val) => padT + ih - (val / maxY) * ih;
+
+      const rev0 = extra;
+      const rev100 = maxTicketRev + extra;
+      const curX = xOf(occ);
+      const curY = yOf(totalRev);
+      const costY = yOf(cost);
+      const bepX = xOf(Math.min(100, Math.max(0, bepPct)));
+
+      svg.innerHTML = `
+        <!-- Grid lines -->
+        ${[0, 0.25, 0.5, 0.75, 1].map((g) => {
+          const y = padT + ih * (1 - g);
+          const lbl = (maxY * g).toFixed(1) + '억';
+          return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="11">${lbl}</text>`;
+        }).join('')}
+
+        <!-- X-axis labels -->
+        ${[0, 25, 50, 75, 100].map((p) => `
+          <text x="${xOf(p)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">${p}%</text>
+        `).join('')}
+
+        <!-- Profit shaded area above BEP -->
+        ${bepPct < 100 ? `
+          <polygon points="${bepX},${costY} ${xOf(100)},${yOf(rev100)} ${xOf(100)},${costY}" fill="var(--success)" opacity="0.14"/>
+        ` : ''}
+
+        <!-- Cost Line -->
+        <line x1="${padL}" y1="${costY}" x2="${W - padR}" y2="${costY}" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="${W - padR}" y="${costY - 6}" text-anchor="end" fill="var(--error)" font-size="11" font-weight="700">총사업비 ${cost.toFixed(1)}억</text>
+
+        <!-- Revenue Line -->
+        <line x1="${xOf(0)}" y1="${yOf(rev0)}" x2="${xOf(100)}" y2="${yOf(rev100)}" stroke="var(--primary)" stroke-width="3"/>
+
+        <!-- BEP Marker -->
+        ${bepPct <= 100 ? `
+          <line x1="${bepX}" y1="${costY}" x2="${bepX}" y2="${padT + ih}" stroke="var(--warning)" stroke-dasharray="3 3"/>
+          <circle cx="${bepX}" cy="${costY}" r="5.5" fill="var(--warning)" stroke="var(--background)" stroke-width="2"/>
+          <text x="${bepX}" y="${costY + 18}" text-anchor="middle" fill="var(--warning)" font-size="11" font-weight="700">BEP ${bepPct.toFixed(0)}%</text>
+        ` : ''}
+
+        <!-- Current Occupancy Marker -->
+        <line x1="${curX}" y1="${curY}" x2="${curX}" y2="${costY}" stroke="${totalRev >= cost ? 'var(--success)' : 'var(--error)'}" stroke-width="2.5"/>
+        <circle cx="${curX}" cy="${curY}" r="6.5" fill="var(--primary)" stroke="var(--background)" stroke-width="2"/>
+        <rect x="${Math.min(W - 138, Math.max(padL, curX - 58))}" y="${Math.max(4, curY - 30)}" width="116" height="22" rx="6" fill="var(--card)" stroke="var(--primary)"/>
+        <text x="${Math.min(W - 80, Math.max(padL + 58, curX))}" y="${Math.max(19, curY - 15)}" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">현재 ${occ}% · ${totalRev.toFixed(2)}억</text>
+      `;
+    }
+
+    // =========================================================================
+    // 7. EAST ASIA EXPANSION MAP DATA
+    // =========================================================================
+    const cityData = {
+      seoul: {
+        tag: 'ANCHOR HUB · 2027 Q2',
+        name: '대한민국 서울 (Seoul)',
+        heritage: '1981 MBC 서울국제가요제 & 1982 내한공연 — 45년 만의 역사적 귀환',
+        strategy: '1,500~3,000석 도심 극장(Track A) + VIP 호텔 디너쇼(Track B) 2-Track 전개. 4대 테크 연출 쇼케이스를 완성해 아시아 투어의 마스터 프로덕션으로 활용.',
+        upside: '단독 영업이익률 31.8%+ · MBC 아카이브 미디어 레버리지 극대화'
+      },
+      tokyo: {
+        tag: 'EXPANSION 01 · JAPAN',
+        name: '일본 도쿄 · 오사카 (Tokyo / Osaka)',
+        heritage: '1982년 아라베스크 17개 도시 전국 투어 & 1986년 제15회 도쿄음악제 출연',
+        strategy: '일본의 강력한 ‘쇼와 레트로(昭和レトロ)’ 시장과 충성도 높은 중장년 라이브 팬덤 공략. 서울 공연 직후 자체 밴드·테크 장비 단거리 이동으로 항공·물류 원가 절감.',
+        upside: '한·일 연계 투어 시 개런티·물류비 분담으로 마진율 추가 +8~12%p 상승'
+      },
+      taipei: {
+        tag: 'EXPANSION 02 · TAIWAN',
+        name: '대만 타이베이 (Taipei)',
+        heritage: '에니그마(Enigma) ‘Return to Innocence’ — 대만 원주민 아미족 민요 샘플링 인연',
+        strategy: '에니그마 360° 공간 음향 스테이지를 전면에 내세운 프리미엄 극장 콘서트. 행정·검열 리스크가 낮고 티켓 구매력이 높은 안정적 확장 시장.',
+        upside: '중화권 진출의 안전한 교두보 · 2,000~3,000석 매진 가능성 최상'
+      },
+      macau: {
+        tag: 'EXPANSION 03 · GREATER BAY',
+        name: '마카오 · 홍콩 (Macau / HK)',
+        heritage: '80년대 홍콩·광둥권 디스코·카세트 황금기 핵심 레퍼토리',
+        strategy: '마카오 대형 복합 카지노 리조트(베네시안·갤럭시 등) VIP 초청 디너쇼 및 개런티 매입(Buyout) 계약 추진으로 흥행 리스크 제로화.',
+        upside: '리조트 전액 매입(Buyout) 구조 시 확정 수익(Fixed Margin) 확보'
+      },
+      shanghai: {
+        tag: 'EXPANSION 04 · MAINLAND',
+        name: '중국 상하이 · 베이징 (Shanghai)',
+        heritage: '1980년대 개혁개방 디스코 열풍(迪斯科热) + 최근 도우인(Douyin) 복고 디스코 챌린지',
+        strategy: '현지 대형 프로모터 파트너십을 통한 라이선스·공동제작 방식 진입. 80년대 향수 세대와 숏폼 90·00허우 세대 동시 공략.',
+        upside: '대규모 티켓 볼륨 및 중화권 브랜드 스폰서십 확장 업사이드'
+      }
+    };
+
+    function selectCity(key) {
+      const c = cityData[key];
+      document.getElementById('city-panel').innerHTML = `
+        <div class="space-y-4">
+          <div class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--primary)]">${c.tag}</div>
+          <h3 class="text-xl font-extrabold">${c.name}</h3>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-xs font-semibold text-[var(--primary)]">역사적 헤리티지 & 팬덤 근거</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.heritage}</p>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--foreground)]">비즈니스 진입 전략</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.strategy}</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl border border-[var(--success)] bg-[var(--background)] text-xs">
+          <span class="font-bold text-[var(--success)]">투자 Upside:</span>
+          <span class="text-[var(--foreground)] ml-1">${c.upside}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. IR MODAL
+    // =========================================================================
+    function openIRModal(tier) {
+      if (tier) document.getElementById('ir-tier').value = tier;
+      document.getElementById('ir-summary').value = lastSimSummary;
+      document.getElementById('ir-feedback').classList.add('hidden');
+      const m = document.getElementById('modal-overlay');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeIRModal() {
+      const m = document.getElementById('modal-overlay');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function submitIR() {
+      const tier = document.getElementById('ir-tier').value;
+      const name = document.getElementById('ir-name').value || '미기입';
+      const txt = `[Sandra 2027 IR 요청]\n참여 유형: ${tier}\n문의자: ${name}\n시뮬레이션: ${lastSimSummary}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      document.getElementById('ir-feedback').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    resizeHero();
+    drawHero();
+    selectVenue('mid');
+    recalcSim();
+    selectCity('seoul');
+    drawLidar();
+    drawSpatial();
+  </script>
+</body>
+</html>
